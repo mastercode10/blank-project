@@ -56,6 +56,26 @@ export class WalletService {
     });
   }
 
+  async getTransactionsForUser(
+    userId: string,
+    currency?: string
+  ): Promise<WalletTransaction[]> {
+    const where: any = {
+      account: {
+        user: { id: userId }
+      }
+    };
+
+    if (currency) {
+      where.account.currency = currency;
+    }
+
+    return this.transactionsRepository.find({
+      where,
+      order: { createdAt: 'DESC' }
+    });
+  }
+
   async creditAccount(params: {
     userId: string;
     currency: string;

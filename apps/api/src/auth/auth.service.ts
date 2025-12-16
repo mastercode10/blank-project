@@ -5,12 +5,14 @@ import { UsersService } from '../users/users.service';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { User } from '../users/user.entity';
+import { WalletService } from '../wallet/wallet.service';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly usersService: UsersService,
-    private readonly jwtService: JwtService
+    private readonly jwtService: JwtService,
+    private readonly walletService: WalletService
   ) {}
 
   private buildTokenPayload(user: User) {
@@ -28,6 +30,8 @@ export class AuthService {
       passwordHash,
       country: dto.country
     });
+
+    await this.walletService.createDefaultAccountsForUser(user);
 
     const payload = this.buildTokenPayload(user);
     const accessToken = await this.jwtService.signAsync(payload);

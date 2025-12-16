@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Body, UseGuards, Request, Query } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { WalletService } from './wallet.service';
 
@@ -12,6 +12,19 @@ export class WalletController {
     const userId = req.user.userId;
     const accounts = await this.walletService.getAccountsForUser(userId);
     return { accounts };
+  }
+
+  @Get('transactions')
+  async getTransactions(
+    @Request() req: any,
+    @Query('currency') currency?: string
+  ) {
+    const userId = req.user.userId;
+    const transactions = await this.walletService.getTransactionsForUser(
+      userId,
+      currency
+    );
+    return { transactions };
   }
 
   // Development/test endpoint to credit an account manually.
