@@ -1,11 +1,14 @@
 import { Controller, Get, Post, Body, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { FundingService } from './funding.service';
 import { UsersService } from '../users/users.service';
 import { CreateDepositDto } from './dto/create-deposit.dto';
 import { CreateWithdrawDto } from './dto/create-withdraw.dto';
 import { FundingType } from './funding-request.entity';
 
+@ApiTags('Funding')
+@ApiBearerAuth('access-token')
 @Controller('funding')
 @UseGuards(AuthGuard('jwt'))
 export class FundingController {

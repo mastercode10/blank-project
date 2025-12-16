@@ -10,11 +10,14 @@ import {
   UseGuards
 } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { P2PService } from './p2p.service';
 import { CreateP2POrderDto } from './dto/create-order.dto';
 import { MatchOrderDto } from './dto/match-order.dto';
 import { UsersService } from '../users/users.service';
 
+@ApiTags('P2P')
+@ApiBearerAuth('access-token')
 @Controller('p2p')
 @UseGuards(AuthGuard('jwt'))
 export class P2PController {

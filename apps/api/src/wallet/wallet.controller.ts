@@ -1,7 +1,10 @@
 import { Controller, Get, Post, Body, UseGuards, Request, Query } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { WalletService } from './wallet.service';
 
+@ApiTags('Wallet')
+@ApiBearerAuth('access-token')
 @Controller('wallet')
 @UseGuards(AuthGuard('jwt'))
 export class WalletController {

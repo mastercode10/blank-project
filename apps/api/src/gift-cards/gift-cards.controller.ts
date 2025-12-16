@@ -1,10 +1,13 @@
 import { Controller, Get, Post, Body, UseGuards, Request } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { GiftCardsService } from './gift-cards.service';
 import { QuoteGiftCardDto } from './dto/quote-gift-card.dto';
 import { SubmitGiftCardDto } from './dto/submit-gift-card.dto';
 import { UsersService } from '../users/users.service';
 
+@ApiTags('Gift Cards')
+@ApiBearerAuth('access-token')
 @Controller('gift-cards')
 @UseGuards(AuthGuard('jwt'))
 export class GiftCardsController {

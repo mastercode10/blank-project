@@ -7,6 +7,7 @@ import { WalletModule } from './wallet/wallet.module';
 import { P2PModule } from './p2p/p2p.module';
 import { GiftCardsModule } from './gift-cards/gift-cards.module';
 import { FundingModule } from './funding/funding.module';
+import { ActivityModule } from './activity/activity.module';
 
 @Module({
   imports: [
@@ -26,7 +27,8 @@ import { FundingModule } from './funding/funding.module';
     WalletModule,
     P2PModule,
     GiftCardsModule,
-    FundingModule
+    FundingModule,
+    ActivityModule
   ]
 })
 export class AppModule {}
