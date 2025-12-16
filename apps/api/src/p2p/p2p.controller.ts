@@ -1,7 +1,18 @@
-import { Controller, Get, Post, Body, Query, UseGuards, Request } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  Query,
+  Request,
+  UseGuards
+} from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
 import { P2PService } from './p2p.service';
 import { CreateP2POrderDto } from './dto/create-order.dto';
+import { MatchOrderDto } from './dto/match-order.dto';
 import { UsersService } from '../users/users.service';
 
 @Controller('p2p')
@@ -23,6 +34,27 @@ export class P2PController {
 
     const order = await this.p2pService.createOrder(user, dto);
     return { order };
+  }
+
+  @Post('orders/:id/match')
+  async matchOrder(
+    @Request() req: any,
+    @Param('id', new ParseUUIDPipe()) id: string,
+    @Body() dto: MatchOrderDto
+  ) {
+    const userId = req.user.userId;
+    const user = await this.usersService.findById(userId);
+    if (!user) {
+      throw new Error('User not found');
+    }
+
+    const trade = await this.p2pService.matchOrder({
+      orderId: id,
+      taker: user,
+      amount: dto.amount
+    });
+
+    return { trade };
   }
 
   @Get('orders')

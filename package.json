@@ -13,6 +13,10 @@
     "build:api": "cd apps/api && npm run build",
     "dev:web": "cd apps/web && npm run dev",
     "build:web": "cd apps/web && npm run build",
-    "dev:mobile": "cd apps/mobile && npm start"
+    "dev:mobile": "cd apps/mobile && npm start",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\" \"npm run dev:mobile\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
   }
 }
